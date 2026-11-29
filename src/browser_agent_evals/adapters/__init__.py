@@ -5,11 +5,13 @@ from __future__ import annotations
 import importlib
 
 from browser_agent_evals.adapters.base import Adapter, NotSupported, TaskContext
+from browser_agent_evals.adapters.baseline import BaselineAdapter
 from browser_agent_evals.adapters.browserhelm import BrowserHelmAdapter
 from browser_agent_evals.adapters.reference import ReferenceAdapter
 
 BUILTIN: dict[str, type[Adapter]] = {
     "reference": ReferenceAdapter,
+    "baseline": BaselineAdapter,
     "browserhelm": BrowserHelmAdapter,
 }
 

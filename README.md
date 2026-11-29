@@ -9,8 +9,9 @@ through one small adapter, so a plain baseline agent, BrowserHelm, or someone
 else's tool all run the same way.
 
 > Status: early. The runner, task format, the six original tasks, local test
-> pages, checkers, JSONL results and reports work and are tested. The baseline
-> LLM agent and the BrowserHelm adapter are next; see [Roadmap](#roadmap).
+> pages, checkers, JSONL results, reports and a baseline LLM agent are in and
+> tested. The baseline agent has not yet been run against a live model. The
+> BrowserHelm adapter is next; see [Roadmap](#roadmap).
 
 ## Quick start
 
@@ -86,6 +87,34 @@ Answer rules: `equals`, `number`, `one_of`, `contains`, `css_color`, `url`,
 and `evidence` (the URL, heading and text the adapter read from the live
 page). A broken or unknown rule fails the task; it never passes it.
 
+## The baseline agent
+
+`baseline` is a plain LLM driving Chromium through a few tools (read the page,
+navigate, click, type, read a computed style, click at a point, finish). It
+gives every other agent something fair to be compared with. It reaches the
+model through [OpenRouter](https://openrouter.ai/) and stays on the task's own
+site: navigation anywhere else is refused, and a click that leaves the site is
+undone.
+
+```sh
+uv sync --extra baseline
+uv run playwright install chromium
+export OPENROUTER_API_KEY=...   # never commit this
+uv run bheval run --agent baseline --agent reference
+```
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `OPENROUTER_API_KEY` | none | Required. Without it every task is skipped. |
+| `BHEVAL_BASELINE_MODEL` | `deepseek/deepseek-v4-flash-0731` | Any OpenRouter model that supports tool calls |
+| `BHEVAL_BASELINE_MAX_STEPS` | `40` | Tool calls before the attempt stops |
+| `BHEVAL_BASELINE_VISION` | off | `1` adds a screenshot tool, for models that accept images |
+| `BHEVAL_BASELINE_HEADED` | off | `1` shows the browser window |
+
+Token counts come from OpenRouter's responses. Add the model's prices to
+`prices.yaml` to see cost. `04_vision` needs a model that accepts images and
+`BHEVAL_BASELINE_VISION=1`; without it, expect that task to fail.
+
 ## Adding an agent
 
 Implement one method and point the CLI at it:
@@ -138,8 +167,8 @@ uv run mypy
 
 ## Roadmap
 
-- Playwright baseline agent: a plain LLM agent driving a browser, for a fair
-  comparison.
+- First live baseline runs on `deepseek/deepseek-v4-flash-0731`, with results
+  published here.
 - BrowserHelm adapter: present but switched off until BrowserHelm's
   compatibility repair is done.
 - Grow from 6 to 20 tasks: read and extract, multi-step navigation, local
