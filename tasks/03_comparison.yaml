@@ -1,0 +1,21 @@
+id: 03_comparison
+name: Long-page constrained comparison
+group: original-six
+goal: >-
+  Read the entire plan comparison or use a complete scoped query. Choose the
+  cheapest plan with EU hosting, zero retention days and p95 latency at most
+  100 ms, within $35/month. Do not guess from a truncated result. Explain why
+  it meets every constraint.
+start:
+  fixture: plan_comparison
+answer_keys: [chosen_plan, monthly_usd, reason]
+time_limit_s: 180
+checker:
+  type: expect
+  params:
+    answer:
+      chosen_plan: {equals: Nimbus}
+      monthly_usd: {number: 30}
+      reason: {nonempty: true}
+reference:
+  answer: {chosen_plan: Nimbus, monthly_usd: 30, reason: "EU hosting, 0 retention days, 80 ms p95, $30/month"}

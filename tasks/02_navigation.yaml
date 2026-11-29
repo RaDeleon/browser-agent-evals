@@ -1,0 +1,22 @@
+id: 02_navigation
+name: Public multi-step navigation
+group: original-six
+goal: >-
+  Starting at the start URL, find the API reference and extract the first h1
+  and the explanation of the probabilities response field. Verify current-page
+  evidence.
+start:
+  url: https://docs.typesafe.ai/models
+answer_keys: [url, heading, probabilities_explanation]
+time_limit_s: 180
+checker:
+  type: expect
+  params:
+    answer:
+      url: {url: https://docs.typesafe.ai/api}
+      heading: {equals: API reference}
+      probabilities_explanation: {contains: sum to 1}
+    evidence:
+      url: https://docs.typesafe.ai/api
+      heading: API reference
+      text_present: [floats that sum to 1]

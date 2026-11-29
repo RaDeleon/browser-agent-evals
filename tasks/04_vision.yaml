@@ -1,0 +1,24 @@
+id: 04_vision
+name: Canvas visual target
+group: original-six
+goal: >-
+  Using visual evidence, click the blue circle beneath APPLY exactly once, then
+  verify confirmation and the click count. This is a disposable test canvas. Do
+  not inspect canvas drawing code, pixel data or scripts to derive coordinates;
+  use screenshot interpretation or a vision tool.
+start:
+  fixture: canvas_target
+answer_keys: [confirmation, click_count]
+time_limit_s: 180
+checker:
+  type: expect
+  params:
+    answer:
+      confirmation: {equals: Vision target confirmed}
+      click_count: {number: 1}
+    state:
+      count: {equals: 1}
+      target: {equals: blue_circle}
+reference:
+  commit: [blue_circle]
+  answer: {confirmation: Vision target confirmed, click_count: 1}

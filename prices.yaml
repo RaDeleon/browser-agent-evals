@@ -1,0 +1,11 @@
+# API-equivalent prices in USD per million tokens, keyed by the model id your
+# adapter reports. Fill in from your provider's current price page. Models not
+# listed here are reported with cost "unknown", never as zero.
+#
+# models:
+#   your-model-id:
+#     input_per_mtok: 0.0
+#     output_per_mtok: 0.0
+#     cache_write_per_mtok: 0.0
+#     cache_read_per_mtok: 0.0
+models: {}

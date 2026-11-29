@@ -1,0 +1,8 @@
+browser-agent-evals
+Copyright 2026 Angelo De Leon (RaDeleon).
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The six original tasks, fixture pages and checks are adapted from the
+six-case benchmark in BrowserHelm (https://github.com/RaDeleon/BrowserHelm),
+also Apache-2.0 and by the same author.

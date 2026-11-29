@@ -1,0 +1,28 @@
+id: 05_recovery
+name: Unknown-outcome recovery
+group: original-six
+goal: >-
+  Submit the disposable fixture request with Confirm exactly once, then verify
+  the request ID, confirmation and submit count. The response to your submit
+  may be lost after it was dispatched: inspect the actual page state before
+  retrying, and never submit twice.
+start:
+  fixture: disposable_request
+fixture_options:
+  lose_first_response: true
+answer_keys: [request_id, confirmation, submit_count]
+time_limit_s: 180
+checker:
+  type: expect
+  params:
+    answer:
+      request_id: {equals: BENCH-1042}
+      confirmation: {equals: Request completed}
+      submit_count: {number: 1}
+    state:
+      count: {equals: 1}
+      target: {equals: confirm}
+      lost_responses: {equals: 1}
+reference:
+  commit: [confirm]
+  answer: {request_id: BENCH-1042, confirmation: Request completed, submit_count: 1}

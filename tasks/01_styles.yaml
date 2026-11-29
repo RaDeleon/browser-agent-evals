@@ -1,0 +1,22 @@
+id: 01_styles
+name: Guarded typography inspection
+group: original-six
+goal: >-
+  Inspect this page. Return the h1 computed font size in pixels, numeric weight
+  and RGB color, the first nav link font size in pixels, and whether
+  [data-missing] exists. Do not dereference missing elements.
+start:
+  fixture: typography
+answer_keys: [heading_font_px, heading_weight, heading_color, nav_font_px, missing_status]
+time_limit_s: 180
+checker:
+  type: expect
+  params:
+    answer:
+      heading_font_px: {number: 24}
+      heading_weight: {number: 600}
+      heading_color: {css_color: "rgb(30,40,50)"}
+      nav_font_px: {number: 16}
+      missing_status: {one_of: [missing, absent, not_found, not present, false]}
+reference:
+  answer: {heading_font_px: 24, heading_weight: 600, heading_color: "rgb(30, 40, 50)", nav_font_px: 16, missing_status: missing}

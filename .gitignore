@@ -1,0 +1,26 @@
+# Local devlog and private notes: never commit
+_devlog/
+
+# Run output
+results/
+*.jsonl
+*.sqlite
+*.sqlite-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+.DS_Store
